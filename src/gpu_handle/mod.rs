@@ -22,16 +22,13 @@ use serde::{Deserialize, Serialize};
 use std::{
     collections::HashMap,
     fmt::{self, Display, Write as _},
-    fs,
+    fs::{self, File},
     io::Write,
     path::{Path, PathBuf},
     str::FromStr,
 };
 #[cfg(feature = "overdrive")]
-use {
-    self::overdrive::{ClocksTable, ClocksTableGen},
-    std::fs::File,
-};
+use self::overdrive::{ClocksTable, ClocksTableGen};
 
 /// A `GpuHandle` represents a handle over a single GPU device, as exposed in the Linux SysFS.
 #[derive(Clone, Debug)]
@@ -830,6 +827,7 @@ impl fmt::Display for PerformanceLevel {
 }
 
 /// For some reason files sometimes have random null bytes around lines
+#[cfg(feature = "overdrive")]
 fn trim_sysfs_line(line: &str) -> &str {
     line.trim_matches(char::from(0)).trim()
 }
